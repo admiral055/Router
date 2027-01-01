@@ -1,0 +1,15 @@
+{
+  "metrics": {
+    "listen": "127.0.0.1:11111",
+    "tag": "Metrics"
+  },
+  "policy": {
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true,
+      "statsOutboundDownlink": true,
+      "statsOutboundUplink": true
+    }
+  },
+  "stats": {}
+}
