@@ -1,0 +1,113 @@
+{
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "balancers": [
+      {
+        "tag": "balancer",
+        "selector": [
+          "vless-"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "fallbackTag": "vless-01-nl-auto"
+      }
+    ],
+    "rules": [
+      {
+        "type": "field",
+        "inboundTag": [
+          "api"
+        ],
+        "outboundTag": "api"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "dns-in"
+        ],
+        "outboundTag": "vless-01-nl-auto"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "force-proxy-redirect",
+          "force-proxy-tproxy"
+        ],
+        "balancerTag": "balancer"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "redirect",
+          "tproxy",
+          "force-proxy-redirect",
+          "force-proxy-tproxy"
+        ],
+        "outboundTag": "block",
+        "network": "udp",
+        "port": "135,137,138,139"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "redirect",
+          "tproxy"
+        ],
+        "outboundTag": "direct",
+        "protocol": [
+          "bittorrent"
+        ]
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "redirect",
+          "tproxy"
+        ],
+        "outboundTag": "direct",
+        "ip": [
+          "geoip:private"
+        ]
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "redirect",
+          "tproxy"
+        ],
+        "domain": [
+          "geosite:ru-blocked",
+          "domain:youtube.com",
+          "domain:googlevideo.com",
+          "domain:ytimg.com",
+          "domain:youtu.be",
+          "domain:ggpht.com",
+          "domain:rutur.org",
+          "domain:rutur.info",
+          "domain:onlyfans.com"
+        ],
+        "balancerTag": "balancer"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "redirect",
+          "tproxy"
+        ],
+        "ip": [
+          "geoip:ru-blocked"
+        ],
+        "balancerTag": "balancer"
+      },
+      {
+        "type": "field",
+        "inboundTag": [
+          "redirect",
+          "tproxy"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}

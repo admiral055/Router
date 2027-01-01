@@ -1,0 +1,15 @@
+{
+  "burstObservatory": {
+    "subjectSelector": [
+      "vless-"
+    ],
+    "pingConfig": {
+      "destination": "https://connectivitycheck.gstatic.com/generate_204",
+      "connectivity": "",
+      "interval": "5m",
+      "sampling": 1,
+      "timeout": "10s",
+      "httpMethod": "HEAD"
+    }
+  }
+}
